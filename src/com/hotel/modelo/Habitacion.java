@@ -14,6 +14,8 @@ public class Habitacion {
         if(capacidad <= 0 ){
             throw new IllegalArgumentException("Capacidad debe ser mayor a 0");
         }
+        this.numero = numero;
+        this.capacidad = capacidad;
         huespedes = new ArrayList<>(); // AQUI SE EVIDENCIA AGREGACION
     }
 
@@ -28,24 +30,24 @@ public class Habitacion {
     }
 
     public void liberarHuesped(String documento) throws HuespedNoEncontradoException {
-        for(Huesped h: huespedes){
+        for(int i = 0; i < huespedes.size(); i++){
+            Huesped h = huespedes.get(i);
             if(h.getDocumento().equals(documento)){
-                huespedes.remove(h);
-                System.out.println("Check-out realizado.");  // AQUI ES UN FOR EACH, RECORRE LA LISTA "huespedes" y dentro de el FOR EACH COMPRUEBA SI HAY UN ALGUN ATRIBUTO "documento" QUE COINCIDA CON EL DOCUMENTO QUE SE PASO POR PARAMETRO. SI ES ASI EJECUTA LO QUE ESTA ADENTRO. SI NO, LANZA EXCEPCION(ERROR)
-                break;
-            }else
-                throw new HuespedNoEncontradoException("No se encontro al huesped por el documento: " + documento);
+                huespedes.remove(i);
+                System.out.println("Check-out realizado.");
+                return;
+            }
         }
+        throw new HuespedNoEncontradoException("No se encontró al huésped por documento: " + documento);
     }
 
     public Huesped buscarHuesped(String documento) throws HuespedNoEncontradoException {
         for (Huesped h : huespedes){
             if(h.getDocumento().equals(documento)) { // Este metodo es para buscar a un huesped por documento, se utiliza un FOR EACH para recorrer la lista, dentro del for each se utiliza un IF para comprobar si son iguales el documento h.getDocumento() con el documento del parametro con un .equals. Si es asi, retorna el huesped, sino lanza EXCEPTION(ERROR)
                 return h;
-            }else
-                throw new HuespedNoEncontradoException("No se encontro al huesped con el documento: " + documento);
+            }
         }
-        return null;
+        throw new HuespedNoEncontradoException("No se encontró al huésped con documento: " + documento);
     }
 
     public String listarHuespedes(){

@@ -1,6 +1,7 @@
 package com.hotel.modelo;
 
 import com.hotel.excepciones.EmpleadoNoEncontradoException;
+import com.hotel.excepciones.HuespedNoEncontradoException;
 
 import java.util.ArrayList;
 
@@ -30,24 +31,31 @@ public class Hotel {
         System.out.println(e.getNombre() + " registrado en el hotel");
     }
 
-    public Habitacion buscarHabitacion(int numero){
-        try {
-            return habitaciones.get(numero);
-        }catch (IndexOutOfBoundsException e){
-            return null;
+    public Habitacion buscarHabitacion(String numero){
+        for (Habitacion habitacion : habitaciones) {
+            if (habitacion.getNumero().equals(numero)) return habitacion;
         }
+        return null;
     }
 
-    // buscarHuesped
+    public Huesped buscarHuesped(String documento) throws HuespedNoEncontradoException {
+        for (Habitacion habitacion : habitaciones) {
+            try {
+                return habitacion.buscarHuesped(documento);
+            } catch (HuespedNoEncontradoException ignored) {
+                // El huésped puede estar en otra habitación.
+            }
+        }
+        throw new HuespedNoEncontradoException("No se encontró al huésped con documento: " + documento);
+    }
 
     public Recepcionista buscarRecepcionista(String id) throws EmpleadoNoEncontradoException {
         for(Empleado e : empleados){
             if (e instanceof Recepcionista && e.getId().equals(id)){
                 return (Recepcionista) e;
-            }else
-                throw new EmpleadoNoEncontradoException("No se encontro al recepcionista por id: " + id);
+            }
         }
-        return null;
+        throw new EmpleadoNoEncontradoException("No se encontró al recepcionista por id: " + id);
     }
 
     public String listarRecepcionistas(){
@@ -68,10 +76,8 @@ public class Hotel {
         for (Habitacion h : habitaciones){
             resultado += "Habitacion: " + h.getNumero() + " | " + " Ocupacion: " + h.getHuespedes().size() + "/" + h.getCapacidad() + "\n";
         }
-        if(empleados.isEmpty()){
-            return resultado;
-        }
-        resultado = "===== EMPLEADOS =====\n";
+        resultado += "===== EMPLEADOS =====\n";
+        if (empleados.isEmpty()) return resultado + "No hay empleados registrados.\n";
         for(Empleado e : empleados){
             resultado += e.generarReporte() + "\n";
         }

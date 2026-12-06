@@ -12,7 +12,7 @@ public class Recepcionista extends Empleado{
         reservas = new ArrayList<>(); // ArrayList(Lista) de Reserva, o sea una lista de objetos tipo Reserva llamada la lista reservas...
     }
 
-    public void hacerReserva(String fecha, Huesped huesped) throws ReservaInvalidaException { // El 'throws' en la firma del metodo quiere decir: pilas, de pronto se genera una expecion(ReservaInvalida)
+    public void hacerReserva(String fecha, Huesped huesped) throws ReservaInvalidaException {
         if(fecha == null || fecha.isEmpty()){
             throw new ReservaInvalidaException("La fecha no puede estar vacia");
         }
@@ -24,7 +24,7 @@ public class Recepcionista extends Empleado{
         System.out.println("Reserva hecha para " + fecha + " a nombre de " + huesped.getNombre());
     }
 
-    public void hacerResrva(String fecha, String servicio, Huesped huesped) throws ReservaInvalidaException{ // El 'throws' en la firma del metodo quiere decir: pilas, de pronto se genera una expecion(ReservaInvalida)
+    public void hacerReserva(String fecha, String servicio, Huesped huesped) throws ReservaInvalidaException{
         if(fecha == null || fecha.isEmpty()){
             throw new ReservaInvalidaException("La fecha no puede estar vacia");
         }
